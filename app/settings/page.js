@@ -118,13 +118,30 @@ function SettingsContent() {
     }
   }
 
-  if (loading || !settings) {
+  if (loading) {
     return (
       <div className="app-layout">
         <Sidebar />
         <main className="main-content">
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh', flexDirection: 'column', gap: '16px' }}>
             <div className="spinner" />
+            <div style={{color: 'var(--text-muted)'}}>Yükleniyor...</div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!settings) {
+    return (
+      <div className="app-layout">
+        <Sidebar />
+        <main className="main-content">
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh', flexDirection: 'column', gap: '16px' }}>
+            <div style={{color: 'red', fontSize: '2rem'}}>⚠️</div>
+            <h3>Ayarlar Yüklenemedi</h3>
+            <p style={{color: 'var(--text-muted)'}}>Lütfen sayfayı yenilemeyi deneyin veya sunucunun çalıştığından emin olun.</p>
+            <button className="btn btn-primary" onClick={() => window.location.reload()}>Sayfayı Yenile</button>
           </div>
         </main>
       </div>
